@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.26",
+    "version":  "1.0.27",
     "minimumRevit":  2022,
     "maximumRevit":  2027,
-    "packageUrl":  "https://github.com/HoangDoLearnCode/HDBIMTools/releases/download/v1.0.26/HDBIM-1.0.26.zip",
-    "sha256":  "8D7BF67F5C41AD75E6CFE1FFCDE5B633C5A5AFB54026F52F33166B1E5A5F5B3D",
-    "signature":  "jPsCzC/8QnvlbrztJSP/CsOMwLx5KXNHX70Oji3CcSfdDtC0QcjdnErDanrNAnSItyJb/hoy24YYw7SEAbDgbdZGH7KzQN0KKHAe5uiQ6eQ9JQwEU2U6vORc+yzL4JDmztI53+CyWgyOGUWV17qYS8llHBPEPYoc4sR6+eZwyZSyJSF26UvcbygiDQ3yDB9L/YjChq7lttHbSUoHGeklXTHF5L/p9Xi8lyQsa+yQ9DuVk9TB3QKcFPxMSp1rckZ7QaJX7LqtgrO2RmTuaJOiI7lU/okVuVtczCu2/xGwy97+v7W5UDJqIlZbNKYX/6p7fMNmz0JhHiv9WjvZTNCRgw=="
+    "packageUrl":  "https://github.com/HoangDoLearnCode/HDBIMTools/releases/download/v1.0.27/HDBIM-1.0.27.zip",
+    "sha256":  "52B51E64DEBD612A239AC86CD35B7730C74DDCA0FD7E60D391F283668FD3B59F",
+    "signature":  "YZQr87UPvpDLJl+ioFdelE3PLJaTckDgFIdxwTlBSpBvPofMYKCIHPIHIHEgInF6waR7yWklcy1lommMF5FsCn62oWvPpyRXRg5IGkA7hgE53dUC40dC7ZlLJ96+719F07zxmks1cQbLD74+fp+kl0QX7LihfMeucOSMSjrzWYfj5IKmh1Gj0ShcDkAj0FSPdoct+jNwPifVGwgPhYHw4FfyhLBWtAS1CcIEUs3xNU0+6MykUL+BupInwrOjRVV7ddjSOxpHpxmBJKg49i5ZzerxI9DM5sPpkJdKLcrtmv0Iv0yfQBTn9KN24WSL3qEww9XlzGauR9pWWXfcBLOIFw=="
 }
