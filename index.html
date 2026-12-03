@@ -121,6 +121,14 @@ h1{font-size:clamp(1.2rem,7.5cqw,4rem);line-height:1.14;letter-spacing:-.035em;m
 .yt{background:#fff1f0;color:#b42318;border:1px solid #fbd0cb;transition:background .25s,color .25s}
 .yt:hover{background:var(--red);color:#fff;border-color:var(--red)}
 
+/* filter */
+.flt{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.flt button{padding:.4rem 1rem;border-radius:100px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:500 .84rem 'Be Vietnam Pro',sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.flt button:hover{border-color:var(--blue2);color:var(--blue)}
+.flt button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent;color:#fff}
+.flt+.fg{margin-top:1.6rem}
+.fc[hidden]{display:none}
+[data-theme=dark] .flt button:not(.on){background-color:#111c3a}
 /* lightbox */
 html:has(dialog[open]){overflow:hidden}
 .lb{border:0;background:none;padding:0;margin:auto;width:min(92vw,1100px);max-height:92vh;overflow:visible}
@@ -281,7 +289,7 @@ footer p{font-size:.84rem;color:var(--mut)}
     </div>
 
     <div class="stats">
-      <div class="stat"><b>30+</b><span>Công cụ tích hợp</span></div>
+      <div class="stat"><b>40+</b><span>Công cụ tích hợp</span></div>
       <div class="stat"><b>Revit</b><span>API chính thức</span></div>
       <div class="stat"><b>C#</b><span>.NET Framework</span></div>
     </div>
@@ -292,6 +300,7 @@ footer p{font-size:.84rem;color:var(--mut)}
   <div class="w">
     <h2 class="h2">Mọi thứ bạn cần<br>trong một plugin</h2>
     <p class="sub">Bộ công cụ tổng hợp dành riêng cho quy trình làm việc với Revit.<br><a href="https://github.com/HoangDoLearnCode/HDBIMTools/raw/main/HDBIMTools%20Manual.pdf?download=true" target="_blank" rel="noopener" style="display:inline-block; margin-top:0.35rem;">Xem hướng dẫn</a></p>
+    <div class="flt" id="flt" role="group" aria-label="Lọc tính năng theo nhóm"></div>
     <div class="fg" id="fg"></div>
   </div>
 </section>
@@ -374,22 +383,56 @@ footer p{font-size:.84rem;color:var(--mut)}
 const $=s=>document.querySelector(s),H=document.documentElement;H.classList.add('js');
 /* Thêm ảnh/video: img:'images/x.png' hoặc img:'videos/x.mp4' (.mp4/.webm tự phát lặp, tắt tiếng). Không có img thì dùng icon. */
 const F=[
-{i:'vscode-icons:file-type-excel2',t:'Export Excel',d:'Xuất Schedules Revit sang Excel.'},
-{i:'streamline-plump-color:clean-broom-wipe-flat',t:'Purge Models',d:'Xoá cùng lúc nhiều Views, Sheets, Schedules, View Filters.'},
-{i:'streamline-color:copy-paste',t:'Copy Elements Along Curve',d:'Copy, rải đối tượng theo đường Model Line.'},
-{i:'qlementine-icons:rename-16',t:'Rename Sheets/Views',d:'Đổi tên Sheets/Views hàng loạt.'},
-{i:'tdesign:automatic-numbering',t:'Numbering',d:'Đánh số thứ tự các đối tượng theo Parameter, đánh số Sheet List.'},
-{i:'game-icons:metal-plate',t:'Create Formwork',d:'Tạo và tính diện tích ván khuôn cho các đối tượng.'},
-{i:'material-symbols:stack',t:'Auto Join',d:'Tự động Join các Category đối tượng với nhau theo các quy tắc.'},
-{i:'hugeicons:coordinate-02',t:'Get Coordinate',d:'Lấy toạ độ của các đối tượng được chọn.'},
-{i:'skill-icons:autocad-light',t:'Create Columns/Piles From AutoCad',d:'Tạo cột/cọc từ file AutoCad Link hoặc Import.',y:'https://www.youtube.com/@HDBIMTools'}];
+{c:'Excel',i:'vscode-icons:file-type-excel2',t:'Export Excel',d:'Xuất Schedules Revit sang Excel.'},
+{c:'Model',i:'streamline-plump-color:clean-broom-wipe-flat',t:'Purge Models',d:'Xoá cùng lúc nhiều Views, Sheets, Schedules, View Filters.'},
+{c:'Model',i:'streamline-color:copy-paste',t:'Copy Elements Along Curve',d:'Copy, rải đối tượng theo đường Model Line.'},
+{c:'Sheet',i:'qlementine-icons:rename-16',t:'Rename Sheets/Views',d:'Đổi tên Sheets/Views hàng loạt.'},
+{c:'Numbering',i:'tdesign:automatic-numbering',t:'Numbering',d:'Đánh số thứ tự các đối tượng theo Parameter, đánh số Sheet List.'},
+{c:'Quantity & Survey',i:'game-icons:metal-plate',t:'Create Formwork',d:'Tạo và tính diện tích ván khuôn cho các đối tượng.'},
+{c:'Model',i:'material-symbols:stack',t:'Auto Join',d:'Tự động Join các Category đối tượng với nhau theo các quy tắc.'},
+{c:'Quantity & Survey',i:'hugeicons:coordinate-02',t:'Get Coordinate',d:'Lấy toạ độ của các đối tượng được chọn.'},
+{c:'AutoCad',i:'skill-icons:autocad-light',t:'Create Columns/Piles From AutoCad',d:'Tạo cột/cọc từ file AutoCad Link hoặc Import.',y:'https://www.youtube.com/@HDBIMTools'},
+{c:'AutoCad',i:'mdi:folder-cog-outline',t:'Cad Manager',d:'Quản lý các file AutoCad được Link hoặc Import trong Project.'},
+{c:'AutoCad',i:'mdi:layers-outline',t:'Layer Visibility',d:'Quản lý hiển thị các layer của file AutoCad Link hoặc Import.'},
+{c:'AutoCad',i:'tabler:refresh',t:'Reload Link &amp; Open Folder',d:'Reload nhanh các file AutoCad Link và mở thư mục chứa file. Panel AutoCad tự hiện trên tab Modify khi chọn một CAD Link/Import.'},
+{c:'Excel',i:'tabler:variable',t:'Shared Parameter Manager',d:'Tạo, gán giá trị và xoá binding Shared Parameter hàng loạt bằng Excel.'},
+{c:'Excel',i:'tabler:table-import',t:'Import Excel',d:'Nhập dữ liệu từ Excel vẽ thành Drafting View hoặc Legend View.'},
+{c:'Model',i:'mdi:floor-plan',t:'Floor By Room',d:'Tạo sàn tự động theo từng Room.'},
+{c:'Model',i:'mdi:link-off',t:'Disallow/Allow Join',d:'Chuyển chế độ Allow Join hoặc Disallow Join giữa các đầu dầm hoặc đầu tường.'},
+{c:'Model',i:'mdi:layers-triple',t:'Create Lean Concrete',d:'Tạo hàng loạt bê tông lót cho các cấu kiện, hỗ trợ cả đáy phẳng và đáy dốc.'},
+{c:'Quantity & Survey',i:'mdi:sigma',t:'Total Parameter Values',d:'Tính tổng giá trị các Parameter của các đối tượng được chọn.'},
+{c:'Quantity & Survey',i:'mdi:swap-horizontal',t:'Transfer Parameter Values',d:'Copy giá trị từ Parameter này sang Parameter khác.'},
+{c:'Quantity & Survey',i:'mdi:vector-square',t:'Filled Region Area',d:'Tính diện tích Filled Region, có thể tạo Shared Parameter rồi ghi kết quả vào đối tượng.'},
+{c:'Quantity & Survey',i:'mdi:cube-scan',t:'Quick Calculate',d:'Chọn đối tượng để tính nhanh thể tích, hoặc chọn mặt (Face) để tính nhanh diện tích.'},
+{c:'Selection',i:'mdi:cursor-default-click',t:'Quick Selection',d:'Chọn nhanh các đối tượng có cùng giá trị Parameter, cùng Category hoặc cùng Type.'},
+{c:'Sheet',i:'tabler:file-export',t:'Export Dwg',d:'Xuất nhiều Sheets gộp chung vào một file AutoCad.'},
+{c:'Sheet',i:'mdi:file-replace-outline',t:'Replace Title Blocks',d:'Thay thế Title Blocks hàng loạt cho các Sheet.'},
+{c:'Sheet',i:'streamline-color:copy-paste',t:'Copy Legend / Schedule',d:'Copy Legend và Schedule vào nhiều Sheets cùng lúc.'},
+{c:'Sheet',i:'mdi:ruler',t:'Update Rebar Length Display',d:'Cập nhật chiều dài thanh thép biến thiên và gán vào Shared Parameter.'},
+{c:'View',i:'mdi:cube-outline',t:'Rebar Solid',d:'Hiển thị cốt thép dưới dạng Solid.'},
+{c:'View',i:'mdi:vector-polyline',t:'Rebar Shape',d:'Tạo Drafting View quy cách cốt thép theo Partition.'},
+{c:'View',i:'mdi:palette',t:'Coloring Elements',d:'Tô màu các đối tượng theo Category.'},
+{c:'View',i:'mdi:eye-settings',t:'Graphic Override Manager',d:'Quản lý các đối tượng có thay đổi về hiển thị (Override Graphic).'},
+{c:'View',i:'mdi:texture',t:'Material Manager',d:'Quản lý vật liệu trong Project.'},
+{c:'Utilities',i:'tabler:alert-triangle',t:'Warning Manager',d:'Quản lý các Warning có trong Project.'},
+{c:'Utilities',i:'tabler:replace',t:'Find &amp; Replace Parameter',d:'Tìm và thay thế hàng loạt giá trị Parameter.'},
+{c:'Utilities',i:'tabler:device-floppy',t:'Auto Save',d:'Tự động lưu các file Revit đang làm việc theo chu kỳ bạn cài đặt.'},
+{c:'Utilities',i:'mdi:rocket-launch-outline',t:'Start Process',d:'Mở nhanh các mục hoặc link thường dùng.'},
+{c:'Utilities',i:'mdi:delete-sweep-outline',t:'Remove Backup',d:'Xoá các bản sao lưu (backup) trong thư mục.'},
+{c:'Utilities',i:'tabler:eye-off',t:'Tabs Visibility',d:'Ẩn hoặc hiện các tab trên Revit Ribbon.'},
+{c:'Utilities',i:'mdi:palette-swatch',t:'Tab Coloring',d:'Tô màu các view tab đang mở theo từng Project.'}];
 
 /* features */
 const isV=u=>/\.(mp4|webm)(\?|$)/i.test(u);
 const med=(f,big)=>isV(f.img)?`<video src="${f.img}${big?'':'#t=0.1'}" muted loop playsinline preload="${big?'auto':'metadata'}"${big?' controls':''} aria-label="${f.t}"></video>`:`<img src="${f.img}" alt="${f.t}" loading="lazy" decoding="async">`;
 const ico=(f,n)=>f.img?med(f,0):`<iconify-icon icon="${f.i}" width="${n}" height="${n}"></iconify-icon>`;
-$('#fg').innerHTML=F.map((f,n)=>`<article class="fc rv"><button class="ft" data-i="${n}" aria-label="Phóng to ảnh: ${f.t}">${ico(f,56)}<iconify-icon class="zm" icon="tabler:zoom-in"></iconify-icon></button><h3>${f.t}</h3><p>${f.d}</p>${f.y?`<a class="yt" href="${f.y}" target="_blank" rel="noopener"><iconify-icon icon="tabler:brand-youtube"></iconify-icon>Xem hướng dẫn</a>`:`<span class="soon"><iconify-icon icon="tabler:clock"></iconify-icon>Coming soon!</span>`}</article>`).join('');
+$('#fg').innerHTML=F.map((f,n)=>`<article class="fc rv" data-c="${f.c||''}"><button class="ft" data-i="${n}" aria-label="Phóng to ảnh: ${f.t}">${ico(f,56)}<iconify-icon class="zm" icon="tabler:zoom-in"></iconify-icon></button><h3>${f.t}</h3><p>${f.d}</p>${f.y?`<a class="yt" href="${f.y}" target="_blank" rel="noopener"><iconify-icon icon="tabler:brand-youtube"></iconify-icon>Xem hướng dẫn</a>`:`<span class="soon"><iconify-icon icon="tabler:clock"></iconify-icon>Coming soon!</span>`}</article>`).join('');
 $('#fg').addEventListener('pointermove',e=>{const c=e.target.closest('.fc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+
+/* filter */
+const CT=['Tất cả','AutoCad','Excel','Model','Numbering','Quantity & Survey','Selection','Sheet','View','Utilities'];
+$('#flt').innerHTML=CT.map((c,i)=>`<button type="button" data-c="${c}" aria-pressed="${i==0}"${i==0?' class="on"':''}>${c}</button>`).join('');
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;[...$('#flt').children].forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});document.querySelectorAll('#fg .fc').forEach(el=>{el.hidden=c!=='Tất cả'&&el.dataset.c!==c})});
 
 /* lightbox */
 const lb=$('#lb');let cur=0;
