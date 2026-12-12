@@ -114,10 +114,10 @@ h1{font-size:clamp(1.2rem,7.5cqw,4rem);line-height:1.14;letter-spacing:-.035em;m
 .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.5rem;border-top:1px solid var(--line)}
 .stat{padding:1.6rem 1rem 0 0}
 .stat+.stat{padding-left:2rem;border-left:1px solid var(--line)}
-.stat b{display:block;font-size:2.1rem;line-height:1.2;font-weight:800;color:var(--blue);letter-spacing:-.03em}
+.stat b{display:block;font-size:2.1rem;line-height:1.2;font-weight:800;color:var(--blue);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat span{font-size:.86rem;color:var(--mut)}
 
-/* features - reverted to clean lift without 3D tilt */
+/* features */
 .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:3rem}
 .fc{position:relative;background:radial-gradient(320px circle at var(--x,50%) var(--y,0),rgba(47,99,224,.11),transparent 70%),rgba(255,255,255,.92);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.2rem 1.4rem;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
 .fc:hover{transform:translateY(-4px);border-color:#9bb6f0;box-shadow:0 18px 38px -16px rgba(47,99,224,.25),var(--sh)}
@@ -192,7 +192,10 @@ html:has(dialog[open]){overflow:hidden}
 .st h4{font-size:1.05rem;margin:.55rem 0 .3rem;letter-spacing:-.01em}
 .st p{font-size:.92rem;color:var(--mut);margin-bottom:.5rem}
 
-/* pricing */
+/* pricing + Viền ánh sáng quét xoay quanh gói nổi bật (dày 3.75px, tốc độ 3.4s) */
+@property --border-ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinBorder{to{--border-ang:360deg}}
+
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:3rem;align-items:stretch;perspective:1200px}
 .pc{position:relative;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:22px;padding:2rem 1.7rem;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;transform-style:preserve-3d}
 .pc:hover{border-color:#9bb6f0;box-shadow:0 20px 40px -18px rgba(47,99,224,.25),var(--sh)}
@@ -202,7 +205,8 @@ html:has(dialog[open]){overflow:hidden}
 .pc ul{list-style:none;display:grid;gap:.7rem}
 .pc li{display:flex;gap:10px;font-size:.88rem;font-weight:500;line-height:1.5}
 .pc li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e3f6ee;color:var(--ok);font-size:.7rem;font-weight:800;flex:none;margin-top:1px}
-.pc.f{background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(238,243,253,.98));border:2.5px solid var(--blue2);color:var(--ink);box-shadow:0 16px 38px -10px rgba(47,99,224,.28)}
+.pc.f{border:3.75px solid transparent;background:linear-gradient(160deg,rgba(255,255,255,.99),rgba(238,243,253,.99)) padding-box,conic-gradient(from var(--border-ang),#b9c8ea 0%,var(--blue2) 20%,var(--cyan) 34%,#b9c8ea 50%,#b9c8ea 100%) border-box;color:var(--ink);box-shadow:0 16px 38px -10px rgba(47,99,224,.28);animation:spinBorder 3.4s linear infinite}
+.pc.f:hover{border-color:transparent;box-shadow:0 24px 48px -12px rgba(47,99,224,.36)}
 .pc.f h3{color:var(--blue)}.pc.f .pm{color:var(--mut);border-color:var(--line)}
 .pc.f li::before{background:#e3f6ee;color:var(--ok)}
 .tag{position:absolute;top:-12px;right:1.5rem;background:linear-gradient(135deg,var(--red),#e2574a);color:#fff;font-size:.74rem;font-weight:600;padding:.28rem .85rem;border-radius:100px;box-shadow:0 6px 14px -6px rgba(192,57,43,.8);animation:pulseTag 3s ease-in-out infinite}
@@ -251,7 +255,7 @@ footer p{font-size:.84rem;color:var(--mut)}
 [data-theme=dark] .nav.s{background:rgba(10,17,36,.82)}
 [data-theme=dark] .btn.p{background-image:linear-gradient(135deg,#1a3e8c,#2f63e0)}
 [data-theme=dark] .st.done .sn{background:linear-gradient(135deg,#1a3e8c,#2f63e0);border-color:transparent}
-[data-theme=dark] .pc.f{background:linear-gradient(160deg,rgba(22,48,106,.96),rgba(12,23,54,.96));border-color:#3a5aa8;color:#fff;box-shadow:0 30px 60px -28px rgba(11,23,48,.8)}
+[data-theme=dark] .pc.f{border-color:transparent;background:linear-gradient(160deg,rgba(22,48,106,.98),rgba(12,23,54,.98)) padding-box,conic-gradient(from var(--border-ang),#2c4585 0%,#7da5ff 20%,#38bdf8 34%,#2c4585 50%,#2c4585 100%) border-box;color:#fff;box-shadow:0 30px 60px -28px rgba(11,23,48,.8)}
 [data-theme=dark] .pc.f h3{color:#fff}
 [data-theme=dark] .pc.f .pm{color:#9fb0d2;border-color:rgba(255,255,255,.14)}
 [data-theme=dark] .pc.f li::before{background:rgba(95,227,182,.18);color:#5fe3b6}
@@ -312,7 +316,7 @@ footer p{font-size:.84rem;color:var(--mut)}
       </div>
     </div>
 
-    <div class="stats">
+    <div class="stats" id="stats">
       <div class="stat"><b>40+</b><span>Công cụ tích hợp</span></div>
       <div class="stat"><b>Revit</b><span>API chính thức</span></div>
       <div class="stat"><b>C#</b><span>.NET Framework / .NET 8+</span></div>
@@ -333,7 +337,6 @@ footer p{font-size:.84rem;color:var(--mut)}
   <div class="w inst">
     <div>
       <h2 class="h2">Cài đặt trong<br>04 bước đơn giản</h2>
-      <p class="sub">Đóng Revit trước khi cài và chọn Always Load để plugin tải mỗi lần khởi động.</p>
     </div>
     <div class="steps">
       <div class="st rv"><div class="sn">01</div><div><h4>Tải file cài đặt</h4><p>Nhấn nút "Tải xuống" ở trên để tải file <code>.exe</code> về máy tính của bạn.</p></div></div>
@@ -447,7 +450,7 @@ const F=[
 {c:'Utilities',i:'tabler:eye-off',t:'Tabs Visibility',d:'Ẩn hoặc hiện các tab trên Revit Ribbon.'},
 {c:'Utilities',i:'mdi:palette-swatch',t:'Tab Coloring',d:'Tô màu các view tab đang mở theo từng Project.'}];
 
-/* Higher-density Full-Page Blueprint Constellations + Subtle Compact Mouse Glow */
+/* Full-Page Blueprint Constellations + Subtle Compact Mouse Glow */
 (function(){
   const cv = document.getElementById('bg-canvas');
   if(!cv || still) return;
@@ -503,7 +506,7 @@ const F=[
   addEventListener('pointerleave', () => { mouse.active = false; });
 
   const LINK_DIST = 135;
-  const MOUSE_DIST = 115; // Vùng tương tác & ánh sáng quanh con trỏ nhỏ gọn
+  const MOUSE_DIST = 115;
 
   function frame(){
     ctx.clearRect(0, 0, w, h);
@@ -511,7 +514,6 @@ const F=[
     const rgb = isDark ? '125,165,255' : '47,99,224';
     const accentRgb = isDark ? '56,189,248' : '14,165,233';
 
-    // Vùng sáng nhỏ gọn, tinh tế quanh con trỏ chuột
     if(mouse.active){
       const glowRadius = 56;
       const grad = ctx.createRadialGradient(mouse.x, mouse.y, 2, mouse.x, mouse.y, glowRadius);
@@ -549,7 +551,6 @@ const F=[
       if(p.y < -10) p.y = h + 10;
       if(p.y > h + 10) p.y = -10;
 
-      // Tia nối tới chuột trong bán kính nhỏ gọn
       if(mouse.active){
         const dm = Math.hypot(mouse.x - p.x, mouse.y - p.y);
         if(dm < MOUSE_DIST){
@@ -563,7 +564,6 @@ const F=[
         }
       }
 
-      // Vẽ nút hạt hoặc dấu snap crosshair
       if(p.crosshair){
         ctx.strokeStyle = `rgba(${rgb}, ${isDark ? 0.56 : 0.45})`;
         ctx.lineWidth = 1;
@@ -579,7 +579,6 @@ const F=[
         ctx.fill();
       }
 
-      // Nối các hạt gần nhau
       for(let j = i + 1; j < pts.length; j++){
         const q = pts[j];
         const d = Math.hypot(p.x - q.x, p.y - q.y);
@@ -610,7 +609,7 @@ const med=(f,big)=>{
 const ico=(f,n)=>(f.img || f.vid)?med(f,0):`<iconify-icon icon="${f.i}" width="${n}" height="${n}"></iconify-icon>`;
 $('#fg').innerHTML=F.map((f,n)=>`<article class="fc rv" data-c="${f.c||''}"><button class="ft" data-i="${n}" aria-label="Phóng to ảnh: ${f.t}">${ico(f,56)}<iconify-icon class="zm" icon="${(f.vid||f.ytId)?'tabler:player-play':'tabler:zoom-in'}"></iconify-icon></button><h3>${f.t}</h3><p>${f.d}</p>${f.y?`<a class="yt" href="${f.y}" target="_blank" rel="noopener"><iconify-icon icon="tabler:brand-youtube"></iconify-icon>Xem hướng dẫn</a>`:`<span class="soon"><iconify-icon icon="tabler:clock"></iconify-icon>Coming soon!</span>`}</article>`).join('');
 
-/* Subtle card spotlight (no 3D tilt on feature cards) */
+/* Subtle card spotlight */
 if(!still){
   $('#fg').addEventListener('pointermove', e=>{
     if(e.pointerType!=='mouse') return;
@@ -790,9 +789,25 @@ const mt=document.querySelector('meta[name=theme-color]'),sm=()=>mt.content=H.da
 $('#th').onclick=()=>{const d=H.dataset.theme==='dark'?'light':'dark';H.dataset.theme=d;sm();try{localStorage.setItem('th',d)}catch(e){}};
 if(!still){const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});document.querySelectorAll('.ft video').forEach(v=>vo.observe(v))}
 
-/* count-up */
-const n20=$('.stat b'),NT=parseInt(n20.textContent)||0;
-if(!still){let t0;const go=t=>{t0??=t;const p=Math.min((t-t0)/1500,1);n20.textContent=Math.round(NT*(1-Math.pow(1-p,3)))+'+';if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
+/* Count-up kích hoạt khi cuộn tới .stats & giảm tốc dần rõ rệt khi gần 40+ (easeOutQuint) */
+const statsEl=$('#stats'), n20=$('.stat b'), NT=parseInt(n20.textContent)||0;
+if(!still && statsEl){
+  const so=new IntersectionObserver(es=>{
+    if(!es[0].isIntersecting) return;
+    so.disconnect();
+    let t0;
+    const dur=2400;
+    const go=t=>{
+      t0??=t;
+      const p=Math.min((t-t0)/dur,1);
+      const ease=1-Math.pow(1-p,5);
+      n20.textContent=Math.round(NT*ease)+'+';
+      if(p<1)requestAnimationFrame(go);
+    };
+    requestAnimationFrame(go);
+  },{threshold:.4});
+  so.observe(statsEl);
+}
 
 /* reveal */
 document.querySelectorAll('.sec .h2,.sec .sub').forEach(e=>e.classList.add('rv'));
